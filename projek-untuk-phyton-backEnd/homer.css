@@ -1,0 +1,174 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background-color: rgb(87, 167, 196);
+  font-family: "Plus jakarta sans", sans-serif;
+}
+
+.king {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  flex-direction: column;
+}
+
+.queen {
+  background: linear-gradient(145deg, rgb(84, 84, 250), rgb(15, 15, 116));
+  padding: 5vh 3vw;
+  border-radius: 13px;
+  box-shadow: 0px 18px 30px rgb(2, 2, 51);
+  transition: all 0.3s ease;
+  animation: atas 2s ease-out;
+  animation-fill-mode: backwards;
+}
+
+@keyframes atas {
+  from {
+    opacity: 0;
+    transform: translateY(-10rem) translateX(2rem);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0px);
+  }
+}
+.child {
+  font-size: 2rem;
+  font-weight: 900;
+  border-bottom: 2px solid rgb(9, 2, 71);
+  padding: 0px 0px 3vh 0px;
+  white-space: nowrap;
+}
+
+.wrap {
+}
+
+.paragraf {
+  margin-top: 5vh;
+  font-size: 1.5rem;
+}
+
+.input {
+  display: inline;
+  box-sizing: border-box;
+  width: 100%;
+  padding: 0.3rem;
+  margin-top: 2vh;
+  font-size: 1rem;
+}
+
+.bttn {
+  margin-top: 5vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+#button {
+  padding: 0.6rem 2rem;
+  border-radius: 10px;
+  border: none;
+  box-shadow: 0px 2px 8px rgb(2, 2, 51);
+  background-color: rgb(90, 135, 203);
+}
+
+#button:hover {
+  filter: brightness(80%);
+  transform: scale(0.95);
+  box-shadow: 0px 1px 7px rgb(2, 2, 51);
+}
+
+#choice {
+  padding: 0.4rem 0.3rem 0.4rem 0.3rem;
+  margin-top: 2vh;
+  border: none;
+  width: fit-content;
+}
+
+.tuk {
+  padding: 0.4rem 0.7rem;
+}
+
+.sendiri {
+  position: fixed;
+  top: 20px;
+  left: 20px;
+  z-index: 1000;
+}
+
+.sendiri1,
+#reset {
+  background-color: rgb(26, 26, 211);
+  text-decoration: none;
+  color: black;
+  font-size: 1rem;
+  padding: 0.4rem 1.4rem;
+  border-radius: 13px;
+  box-shadow: 0px 2px 8px rgb(2, 2, 51);
+  transition: all 0.3s ease;
+  border: none;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.sendiri:hover {
+  filter: brightness(90%);
+  transform: translateY(-3px);
+  box-shadow: 0px 5px 11px rgb(2, 2, 51);
+}
+
+.bawah {
+  background-color: rgb(26, 26, 211);
+  padding: 5vh 3vw;
+  border-radius: 10px;
+  box-shadow: 0px 18px 30px rgb(2, 2, 51);
+  display: none;
+  animation: kecilBesar 0.9s ease;
+}
+
+@keyframes kecilBesar {
+  0% {
+    opacity: 0;
+    transform: scale(0.5);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.kata {
+  font-size: 3rem;
+  border-bottom: 2px solid rgb(2, 2, 51);
+  padding: 2vh;
+  margin-bottom: 3vh;
+}
+
+.kata1 {
+  font-size: 2rem;
+}
+
+.buttonReset {
+  position: fixed;
+  right: 20px;
+  z-index: 99999;
+  top: 20px;
+  gap: 10px;
+  display: flex;
+}
+
+#reset {
+  background-color: rgb(198, 5, 5);
+}
+
+#reset:hover {
+  filter: brightness(90%);
+  transform: translateY(-3px);
+  box-shadow: 0px 5px 11px rgb(2, 2, 51);
+}

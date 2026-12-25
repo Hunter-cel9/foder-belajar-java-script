@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>-Halaman Menginput Nilai-</title>
+    <link rel="stylesheet" href="homer.css" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div class="king">
+      <div class="queen">
+        <h1 class="child">Isi Form Demi Masa Depan Anda</h1>
+        <form class="wrap">
+          <p class="paragraf">Pemasukan Anda :</p>
+          <input
+            type="number"
+            class="input"
+            id="inputPemasukan"
+            placeholder="Pemasukan anda..."
+          />
+          <select name="pilihan" id="choice" class="tuk">
+            <option value="tetap">pemasukan tetap</option>
+            <option value="tidak tetap">pemasukan tidak tetap</option>
+          </select>
+          <p class="paragraf">Pengeluaran Anda :</p>
+          <input
+            type="number"
+            class="input"
+            id="inputPengeluaran"
+            placeholder="Pengeluaran anda"
+          />
+          <select name="pilihan" id="choic">
+            <option value="hiburan">hiburan</option>
+            <option value="penting">penting</option>
+          </select>
+        </form>
+        <div class="bttn"><button id="button">SUBMIT</button></div>
+      </div>
+      <div class="sendiri">
+        <a href="index.html" class="sendiri1">Back</a>
+      </div>
+      <div class="buttonReset">
+        <button id="reset" type="button" style="color: rgb(248, 245, 245);font-weight: bold;">Reset Total </button>
+      </div>
+      <div class="bawah">
+        <h1 class="kata">Input berhasil masuk</h1>
+        <p class="kata1"></p>
+      </div>
+    </div>
+
+    <script src="homer.js"></script>
+  </body>
+</html>

@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>-Halaman Lihat Progress-</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        background-color: rgb(87, 167, 196);
+        font-family: "Plus Jakarta Sans", sans-serif;
+        color: white;
+      }
+
+      .king {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-direction: column;
+        min-height: 100vh;
+        padding: 20px;
+        animation: atas 2s ease-out;
+        animation-fill-mode: backwards;
+      }
+      @keyframes atas {
+        from {
+          opacity: 0;
+          transform: translateY(-10rem) translateX(2rem);
+        }
+
+        to {
+          opacity: 1;
+          transform: translateY(0px);
+        }
+      }
+
+      .bawahan {
+        background:linear-gradient(145deg, rgb(33, 33, 198),rgb(11, 11, 104));
+        padding: 5vh 3vw;
+        border-radius: 15px;
+        box-shadow: 0px 18px 30px rgb(2, 2, 51);
+        width: 100%;
+        max-width: 600px;
+        transition: all 0.3s ease;
+      }
+
+      .panglima {
+        font-size: 1.1rem;
+        font-weight: 600;
+        color: #bae6fd;
+        margin-bottom: 12px;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+      }
+
+      .child,
+      .gk {
+        font-size: 1.4rem;
+        line-height: 1.5;
+        margin-bottom: 20px;
+      }
+
+      /* --- CSS PROGRESS BAR --- */
+      .wadah-bar {
+        width: 100%;
+        height: 24px;
+        background-color: rgb(12, 12, 110);
+        border-radius: 12px;
+        overflow: hidden;
+        box-shadow: inset 0px 2px 6px rgba(0, 0, 0, 0.5);
+        margin-bottom: 10px;
+      }
+
+      .isi-bar {
+        width: 0%;
+        height: 100%;
+        background: linear-gradient(90deg, #38bdf8, #4ade80);
+        border-radius: 12px;
+        transition: width 0.8s ease-in-out;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 0.85rem;
+        font-weight: 800;
+        color: #020617;
+      }
+      /* ------------------------ */
+
+      .button {
+        margin-top: 3vh;
+      }
+
+      #button1 {
+        background-color: rgb(64, 64, 217);
+        color: white;
+        font-weight: 600;
+        font-size: 1rem;
+        padding: 0.6rem 1.5rem;
+        border-radius: 13px;
+        box-shadow: 0px 2px 8px rgb(2, 2, 51);
+        cursor: pointer;
+        border: none;
+        transition: all 0.3s ease;
+      }
+
+      #button1:hover {
+        transform: translateY(-4px);
+        filter: brightness(110%);
+        box-shadow: 0px 6px 12px rgb(2, 2, 51);
+      }
+
+      .back {
+        top: 20px;
+        left: 20px;
+        background-color: rgb(26, 26, 211);
+        width: fit-content;
+        position: fixed;
+        z-index: 1000;
+        border-radius: 10px;
+        box-shadow: 0px 2px 8px rgb(2, 2, 51);
+        padding: 0.5rem 1.3rem;
+        transition: all 0.3s ease;
+      }
+
+      .back:hover {
+        transform: scale(0.95);
+        box-shadow: 0px 6px 12px rgb(2, 2, 51);
+      }
+
+      .bac {
+        text-decoration: none;
+        font-weight: 600;
+        color:black;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="back"><a href="index.html" class="bac">BACK</a></div>
+    <div class="king">
+      <div class="bawahan">
+        <div class="panglima"></div>
+        <div class="queen">
+          <h1 class="child"></h1>
+          <h1 class="gk"></h1>
+          <h2 class="asik"></h2>
+
+          <!-- Elemen Progress Bar -->
+          <div class="wadah-bar">
+            <div class="isi-bar" id="isiBar">0%</div>
+          </div>
+        </div>
+        <div class="button">
+          <button id="button1">RESET BARANG</button>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      const judul = document.querySelector(".child");
+      const judul1 = document.querySelector(".gk");
+      const inputAwal = document.querySelector(".panglima");
+      const isiBar = document.getElementById("isiBar");
+      const button = document.getElementById("button1");
+      const kotak = document.querySelector(".bawahan");
+      
+      // efek naik turun king
+      kotak.addEventListener("mouseenter", function () {
+        this.style.transform = "translateY(-5px)";
+        this.style.boxShadow = "0px 23px 35px rgb(2,2,51)";
+      });
+
+      kotak.addEventListener("mouseleave", function () {
+        this.style.transform = "translateY(0px)";
+        this.style.boxShadow = "0px 18px 30px rgb(2,2,51)";
+      });
+      // yaa buat bikin jadi number
+      let totalTabungan = Number(localStorage.getItem("totalTabungan")) || 0;
+      let inputKeinginan = localStorage.getItem("keinginan");
+      let inputHargaBarang = localStorage.getItem("HargaBarang");
+
+      // Urutan diperbaiki: hapus data dulu baru reload halaman
+      button.addEventListener("click", function () {
+        localStorage.removeItem("keinginan");
+        localStorage.removeItem("HargaBarang");
+        location.reload();
+      });
+
+      if (
+        inputKeinginan === "null" ||
+        inputHargaBarang === "null" ||
+        !inputKeinginan ||
+        !inputHargaBarang
+      ) {
+        inputKeinginan = prompt(
+          "Silahkan masukan nama barang yang anda perlukan",
+        );
+        inputHargaBarang = prompt(
+          "Sebutkan harga barang tersebut (angka saja)",
+        );
+        localStorage.setItem("keinginan", inputKeinginan);
+        localStorage.setItem("HargaBarang", inputHargaBarang);
+      }
+
+      let hargaAngka = Number(inputHargaBarang) || 1;
+      let seluruh = totalTabungan - hargaAngka;
+      let woilah = Math.abs(seluruh);
+
+      // Format angka ke Rupiah Indonesia
+      let formatTabungan = totalTabungan.toLocaleString("id-ID");
+      let formatSisa = woilah.toLocaleString("id-ID");
+      let formatHarga = hargaAngka.toLocaleString("id-ID");
+
+      // Tampilkan nama barang & target harga di .panglima
+      inputAwal.textContent = `Target: ${inputKeinginan} (Rp.${formatHarga})`;
+
+      // Hitung persentase untuk Progress Bar (maksimal 100%)
+      let persen = Math.min(
+        Math.round((totalTabungan / hargaAngka) * 100),
+        100,
+      );
+      if (persen < 0) persen = 0;
+
+      // Jalankan animasi bar setelah jeda 100ms
+      setTimeout(function () {
+        isiBar.style.width = persen + "%";
+        isiBar.textContent = persen + "%";
+      }, 100);
+
+      judul.textContent = `Progress sudah berjalan sebesar Rp.${formatTabungan}, masih tersisa Rp.${formatSisa}`;
+
+      if (seluruh >= 0 && seluruh != null) {
+        alert(
+          `Selamat! Total tabungan anda sudah mencukupi untuk membeli ${inputKeinginan}`,
+        );
+        judul.style.display = "none";
+        judul1.textContent = `Progress anda sudah sebesar Rp.${formatTabungan}, kelebihan tabungan anda sekarang adalah Rp.${formatSisa}`;
+      }
+    </script>
+  </body>
+</html>
