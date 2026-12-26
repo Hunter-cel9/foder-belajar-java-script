@@ -12,12 +12,91 @@
       rel="stylesheet"
     />
   </head>
+  <style>
+    @media (max-width: 768px) {
+      .queen {
+        max-width: 80vw;
+        max-height: 50vh;
+      }
+
+      .child {
+        font-size: 1.6rem;
+        text-align: center;
+      }
+
+      .allbutton {
+        display: flex;
+      }
+
+      .buttonall1,
+      .buttonall2 {
+        padding: 1rem;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .yui {
+        margin-top: 9vh;
+        font-size: 1.1rem;
+        color: rgb(255, 255, 255);
+        border: 1px solid rgb(2, 2, 51);
+        width: fit-content;
+        background: linear-gradient(145deg, rgb(21, 21, 212), rgb(15, 15, 92));
+        animation: kirikanan 5s ease infinite;
+        padding: 0.3rem;
+        border-radius: 10px;
+      }
+
+      @keyframes kirikanan {
+        0%,
+        100% {
+          transform: translateX(0px);
+        }
+
+        50% {
+          transform: translateX(70%);
+        }
+      }
+
+      .o {
+        font-size: 1rem;
+        align-items: center;
+      }
+
+      .p {
+        font-size: 1rem;
+      }
+
+      .op {
+        font-size: 1rem;
+      }
+
+      .wer {
+        position: fixed;
+        z-index: 1000;
+        top: 10px;
+        left: 10px;
+      }
+
+      .tr {
+        display: flex;
+        padding: 0.2rem .8rem;
+        border-radius: 10px;
+        font-size: 1rem;
+        border: none;
+        background-color: rgb(102, 102, 185);
+        box-shadow: 0px 2px 8px rgb(2, 2, 51);
+        transition: transform 0.3s ease;
+        font-weight: 600;
+      }
+    }
+  </style>
   <body>
     <div class="wer"><button class="tr">mode</button></div>
     <div class="king">
       <div class="wrap">
         <div class="queen">
-          <h3 class="child">--Hadir Untuk Mengatur Keuangan--</h3>
+          <h3 class="child">Hadir Untuk Mengatur Keuangan</h3>
 
           <div class="allbutton">
             <div class="buttonall1">

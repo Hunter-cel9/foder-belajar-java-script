@@ -154,7 +154,7 @@ body.dark .wrap {
   }
 
   50% {
-    transform: translateX(54vw);
+    transform: translateX(48vw);
     opacity: 1;
   }
 }
